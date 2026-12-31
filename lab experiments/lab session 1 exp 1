@@ -1,0 +1,17 @@
+import os
+import cv2
+
+folder = os.path.dirname(os.path.abspath(__file__))
+img = cv2.imread(os.path.join(folder, 'cat.jpg'), cv2.IMREAD_UNCHANGED)
+
+if img is None:
+    print('Error: image could not be loaded')
+else:
+    height, width = img.shape[:2]
+    channels = 1 if img.ndim == 2 else img.shape[2]
+
+    print('Image loaded successfully')
+    print('Width    :', width)
+    print('Height   :', height)
+    print('Channels :', channels)
+    print('Channels :', channels)
