@@ -1,0 +1,16 @@
+import os
+import cv2
+
+folder = os.path.dirname(os.path.abspath(__file__))
+img = cv2.imread(os.path.join(folder, 'cat.jpg'))
+
+if img is None:
+    print('Error: image could not be loaded')
+else:
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    cv2.imshow('Original Colour Image', img)
+    cv2.imshow('Grayscale Image', gray)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
