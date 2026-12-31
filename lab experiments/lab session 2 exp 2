@@ -1,0 +1,17 @@
+import cv2
+import matplotlib.pyplot as plt
+from tkinter import filedialog
+
+img = cv2.imread(filedialog.askopenfilename())
+if img is None:
+    raise SystemExit("Image not found")
+b, g, r = cv2.split(img)
+
+channels = [("Red", r, "red"), ("Green", g, "green"), ("Blue", b, "blue")]
+for i, (name, ch, colour) in enumerate(channels, 1):
+    print(name, "mean =", round(float(ch.mean()), 2))
+    plt.subplot(2, 3, i); plt.imshow(ch, cmap="gray", vmin=0, vmax=255); plt.title(name); plt.axis("off")
+    plt.subplot(2, 3, i + 3); plt.hist(ch.ravel(), 256, [0, 256], color=colour); plt.title(name + " histogram")
+
+plt.tight_layout()
+plt.show()
