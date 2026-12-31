@@ -1,0 +1,20 @@
+import cv2
+import matplotlib.pyplot as plt
+from tkinter import filedialog
+
+img = cv2.imread(filedialog.askopenfilename())
+if img is None:
+    raise SystemExit("Image not found")
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+h, w = img.shape[:2]
+small = cv2.resize(img, (w // 4, h // 4))
+
+plt.subplot(1, 4, 1); plt.imshow(img); plt.title("Original"); plt.axis("off")
+
+methods = [("Nearest", cv2.INTER_NEAREST), ("Bilinear", cv2.INTER_LINEAR), ("Bicubic", cv2.INTER_CUBIC)]
+for i, (name, method) in enumerate(methods, 2):
+    out = cv2.resize(small, (w, h), interpolation=method)
+    print(name, "PSNR =", round(cv2.PSNR(img, out), 2), "dB")
+    plt.subplot(1, 4, i); plt.imshow(out); plt.title(name); plt.axis("off")
+
+plt.show()
