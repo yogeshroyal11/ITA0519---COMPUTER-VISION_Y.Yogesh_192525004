@@ -1,0 +1,16 @@
+import os
+import cv2
+from tkinter import filedialog
+
+img = cv2.imread(filedialog.askopenfilename())
+if img is None:
+    raise SystemExit("Image not found")
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+saved = cv2.imwrite("gray_output.jpg", gray)
+
+if saved and os.path.exists("gray_output.jpg"):
+    print("File created:", os.path.abspath("gray_output.jpg"))
+    print("File size:", os.path.getsize("gray_output.jpg"), "bytes")
+else:
+    print("File was not created")
